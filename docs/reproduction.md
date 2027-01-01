@@ -6,7 +6,7 @@
 * **Trace a particular comparison.** [Extract the study archives](../data/README.md). Each ZIP contains a README, a checksum manifest and its own directory structure. The commands below assume the default extraction under `data/records/`.
 * **Refit the models.** Use the exact source directories in the extracted ZIPs and the fixture commands in their READMEs before full runs. Keep regenerated outputs separate from the archived comparisons. Some original command logs use placeholders for paths and compute hosts.
 
-The [source manifest](../SOURCES.sha256) covers the copies of the experiment sources, protocols, selected records and plotting inputs tracked in Git. For each file in `experiments/<archive>/` the remainder of its path is its path in `<archive>.zip`. Bulk records, SQLite histories and saved arrays are in the [release](https://github.com/nbainaev/csr_btsp/releases/tag/v1.0.0). The window study uses the identical 22-file code snapshot from the tuning archive. The Git tree stores that shared snapshot in [tuning/code](../experiments/tuning/code/).
+The [source manifest](../SOURCES.sha256) covers the copies of the experiment sources, protocols, selected records and plotting inputs tracked in Git. For each file in `experiments/<archive>/` the remainder of its path is its path in `<archive>.zip`. The [supplementary archives](../data/README.md) hold the bulk records, SQLite histories and saved arrays. The window study uses the identical 22-file code snapshot from the tuning archive. The Git tree stores that shared snapshot in [tuning/code](../experiments/tuning/code/).
 
 ## Cohorts and comparisons
 

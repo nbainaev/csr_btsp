@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
-"""Download, verify or unpack the five research archives. No simulation imports."""
+"""Verify or unpack the five research archives. No simulation imports."""
 import argparse
 import hashlib
-import os
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
 import tempfile
-from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZipFile
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-RELEASE = "https://github.com/nbainaev/csr_btsp/releases/download/v1.0.0/"
 BLOCK = 1024 * 1024
 
 
@@ -32,22 +29,6 @@ def verify(file, expected):
             sha.update(chunk)
     if sha.hexdigest() != expected:
         raise ValueError(f"SHA-256 mismatch for {file}. Check your copy before retrying.")
-
-
-def fetch(file, expected):
-    if file.exists():
-        verify(file, expected)
-        return
-    print(f"Downloading {file.name}", flush=True)
-    file.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=file.parent) as tmp:
-        temp = Path(tmp) / file.name
-        req = Request(RELEASE + file.name, headers={"User-Agent": "csr-btsp-archive"})
-        with urlopen(req, timeout=120) as src, temp.open("xb") as dst:
-            shutil.copyfileobj(src, dst, BLOCK)
-        verify(temp, expected)
-        # Keep any other copy placed here during the download.
-        os.link(temp, file)
 
 
 def unpack(file, root):
@@ -74,7 +55,7 @@ def unpack(file, root):
 def main():
     hashes = manifest((DATA / "SHA256SUMS").read_text(encoding="utf-8"))
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["fetch", "verify", "extract"])
+    parser.add_argument("action", choices=["verify", "extract"])
     parser.add_argument("archives", nargs="*", help="Study names, default all: " +
                         ", ".join(Path(n).stem for n in hashes))
     parser.add_argument("--directory", type=Path, default=DATA, help="Local ZIP folder")
@@ -95,10 +76,7 @@ def main():
             if Path(name).name != name or not name.endswith(".zip"):
                 raise ValueError("Invalid archive name")
             file = args.directory / name
-            if args.action == "fetch":
-                fetch(file, digest)
-            else:
-                verify(file, digest)
+            verify(file, digest)
             print(f"{file.name}: SHA-256 verified")
         if args.action == "extract":
             output.parent.mkdir(parents=True, exist_ok=True)

@@ -4,7 +4,7 @@ Research code and data for *A BTSP-inspired sequence model for predictive mappin
 
 An agent can encounter the same cue three times without returning to any place twice. We adapt the sequence memory of Yang et al. (2025) to this setting. Each record covers a short segment of a walk. A binary record keeps track of which cues occurred. A count record also retains repetitions. We compare the maps derived from these records, then use them in a recurrent predictor and a navigation agent.
 
-[Download the five archives](https://github.com/nbainaev/csr_btsp/releases/tag/v1.0.0) · [Reproduce the figures](figures/README.md) · [Find the original runs](docs/reproduction.md)
+[Data inventory and checksums](data/README.md) · [Reproduce the figures](figures/README.md) · [Find the original runs](docs/reproduction.md)
 
 ![Next-observation accuracy over five training checkpoints. With observation–action pairs, counts reached 65% after 500 training walks and 91% after 2,500.](docs/forecast.png)
 
@@ -36,15 +36,17 @@ sh figures/build.sh
 
 Open `figures/results/build/Fig4.pdf` for the plot above. [Figure inputs and software](figures/README.md) lists each display and its source.
 
-## Retrieve the study records
+## Work with the study records
 
-The [versioned data release](https://github.com/nbainaev/csr_btsp/releases/tag/v1.0.0) holds the original study archives. To inspect just the independent navigation and transfer records, run
+The repository includes the numerical tables for the figures, study protocols, model implementations, analysis code and selected settings. The five larger archives with the run records and saved agents are separate supplementary files. Their [checksums](data/SHA256SUMS) identify the exact versions used with this code.
+
+If you have the supplementary ZIPs, place them in `data/`. For example, to check and unpack the independent navigation and transfer records, run
 
 ```sh
-python3 tools/archives.py fetch navigation
+python3 tools/archives.py verify navigation
 python3 tools/archives.py extract navigation --output data/navigation-review
 ```
 
-This verifies the archive and each extracted file against the recorded SHA-256 digests. Open `data/navigation-review/navigation/README.md` for the replay instructions. [Archive guide](data/README.md) covers the other four downloads and offline use.
+Open `data/navigation-review/navigation/README.md` for the replay instructions. The [archive guide](data/README.md) explains how to unpack all five files.
 
 The experiments use a learning rule inspired by behavioral timescale synaptic plasticity (BTSP). They simulate sequences of observations and actions. They contain no recordings from human participants or animals.
