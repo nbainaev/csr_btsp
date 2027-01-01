@@ -1,0 +1,28 @@
+{
+  "version": "tuned-navigation-v1",
+  "mode": "scientific",
+  "encoding": "raw",
+  "objective": "mean capped trip length at the final checkpoint over the layouts",
+  "rule": "smallest COMPLETE objective; ties to the smaller trial number",
+  "trial_number": 50,
+  "value": 13.96338383838384,
+  "params": {
+    "lr_head": 0.0056294195449205055,
+    "lr_decay": 0.949116166339984,
+    "entropy_start": 0.7148487876648218,
+    "entropy_floor": 0.08764986948922414,
+    "entropy_decay_episodes": 1686,
+    "gae_lambda": 0.8793230959952865,
+    "batch_episodes": 10,
+    "critic_lr_mult": 1.0322675727457822,
+    "rnn_rate_mult": 1.8845935826072648,
+    "window_length": 5
+  },
+  "trial_counts": {
+    "COMPLETE": 60
+  },
+  "study_status": "complete",
+  "result_record": "tune/raw/trials/trial_000050/result.json",
+  "study": "tune/raw/study.sqlite",
+  "manifest_sha": "9385620904fde6998fdb381e8d5fce8fc8bfbdc5874d40af3827870c0db68042"
+}

@@ -1,0 +1,41 @@
+\input{artwork/source/drawing}
+\begin{document}
+\begin{plate}{500}{128}{Figure 1. A repeated observation increases an overlap and reduces its share}
+\bodytype
+\ptitle{1}{119}{(a) \enspace One trajectory}
+\ptitle{187}{119}{(b) \enspace Sequence memory}
+\ptitle{329}{119}{(c) \enspace Overlap with A}
+% The same state at two different times is shown with the same subscript.
+\newcommand{\event}[3]{\place{#1}{93}{$s_{#2}$}\place{#1}{70}{#3}}
+\newcommand{\edge}[1]{\put(#1,93){\pdfliteral{q .19 G .19 g .55 w 0 0 m 5.2 0 l S 7.4 0 m 4.2 1.4 l 4.2 -1.4 l h f Q}}}
+\hlabel{1}{93}{State}\hlabel{1}{70}{View}
+\mutedpath{43 85 m 43 79 l S 64 85 m 64 79 l S 85 85 m 85 79 l S 106 85 m 106 79 l S 127 85 m 127 79 l S 148 85 m 148 79 l S 169 85 m 169 79 l S}
+\markbox{64}{70}{cool}{16}\markbox{106}{70}{cool}{16}\markbox{148}{70}{cool}{16}\markbox{127}{70}{warm}{16}
+\event{43}{1}{G}\event{64}{2}{\themeA}\event{85}{3}{F}\event{106}{4}{\themeA}
+\event{127}{5}{\themeB}\event{148}{4}{\themeA}\event{169}{3}{F}
+\edge{50}\edge{71}\edge{92}\edge{113}\edge{134}\edge{155}
+\fromleft{3}{42}{$w_1$}\fromleft{3}{17}{$w_2$}
+\mutedpath{35 50 m 35 34 l 135 34 l 135 50 l S 56 25 m 56 9 l 156 9 l 156 25 l S}
+\place{43}{43}{G}\place{64}{43}{\themeA}\place{85}{43}{F}\place{106}{43}{\themeA}\place{127}{43}{\themeB}
+\place{64}{18}{\themeA}\place{85}{18}{F}\place{106}{18}{\themeA}\place{127}{18}{\themeB}\place{148}{18}{\themeA}
+% A square holds the number of writes. Shade encodes this same quantity.
+\definecolor{val0}{HTML}{F0F2F4}\definecolor{val1}{HTML}{DCEAF3}
+\definecolor{val2}{HTML}{91B8D1}\definecolor{val3}{HTML}{20567A}
+\newcommand{\cellval}[3]{\markbox{#1}{#2}{val#3}{18}\place{#1}{#2}{\ifnum#3=3 \color{white}\fi #3}}
+\place{240}{100}{G}\place{260}{100}{\themeA}\place{280}{100}{F}\place{300}{100}{\themeB}
+\fromleft{188}{83}{\hint{Presence}}\fromleft{188}{34}{\hint{Counts}}
+\fromleft{188}{67}{\hint{$B$}}\fromleft{188}{18}{\hint{$C$}}
+\cellval{240}{83}{1}\cellval{260}{83}{1}\cellval{280}{83}{1}\cellval{300}{83}{1}
+\cellval{240}{67}{0}\cellval{260}{67}{1}\cellval{280}{67}{1}\cellval{300}{67}{1}
+\cellval{240}{34}{1}\cellval{260}{34}{2}\cellval{280}{34}{1}\cellval{300}{34}{1}
+\cellval{240}{18}{0}\cellval{260}{18}{3}\cellval{280}{18}{1}\cellval{300}{18}{1}
+% Widths are the normalized contributions of A, G+F and B, respectively.
+\fromleft{330}{100}{\hint{Presence}}\fromright{496}{100}{\small $\widehat{G}_{\rm AB}=2/7$}
+\fromleft{330}{51}{\hint{Counts}}\fromright{496}{51}{\small $\widehat{G}_{\rm AB}=5/25$}
+\bluepath{330 69 47.43 19 re f 330 20 86.32 19 re f}
+\stroke{.865 .887 .898 rg 377.43 69 71.14 19 re f 416.32 20 46.48 19 re f}
+\redpath{448.57 69 47.43 19 re f 462.8 20 33.2 19 re f}
+\place{353.7}{78.5}{\color{white}A\enspace 2}\place{413}{78.5}{G+F\enspace 3}\place{472.3}{78.5}{\color{white}B\enspace 2}
+\place{373.2}{29.5}{\color{white}A\enspace 13}\place{439.6}{29.5}{G+F\enspace 7}\place{479.4}{29.5}{\color{white}B\enspace 5}
+\end{plate}
+\end{document}

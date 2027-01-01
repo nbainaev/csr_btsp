@@ -1,0 +1,19 @@
+{
+  "grid": {
+    "upper_endpoints": {
+      "cue_count": -0.762329288385676,
+      "cue_presence": -0.4184307852219339,
+      "pair_presence": -0.8301713586706558
+    },
+    "conjunction": true
+  },
+  "graph": {
+    "upper_endpoints": {
+      "cue_count": 0.12815238969959664,
+      "cue_presence": 0.10084042332219628,
+      "pair_presence": 0.2905829616032332
+    },
+    "conjunction": false
+  },
+  "both_families": false
+}

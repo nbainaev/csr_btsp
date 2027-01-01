@@ -1,0 +1,28 @@
+{
+  "version": "tuned-navigation-v1",
+  "mode": "scientific",
+  "encoding": "bernoulli_half",
+  "objective": "mean capped trip length at the final checkpoint over the layouts",
+  "rule": "smallest COMPLETE objective; ties to the smaller trial number",
+  "trial_number": 57,
+  "value": 9.581439393939394,
+  "params": {
+    "lr_head": 0.009878233087214288,
+    "lr_decay": 0.9172178406955843,
+    "entropy_start": 0.7852760826306999,
+    "entropy_floor": 0.05372121662701797,
+    "entropy_decay_episodes": 864,
+    "gae_lambda": 0.8799958465047345,
+    "batch_episodes": 10,
+    "critic_lr_mult": 2.288501636088489,
+    "rnn_rate_mult": 1.016971376962137,
+    "window_length": 15
+  },
+  "trial_counts": {
+    "COMPLETE": 60
+  },
+  "study_status": "complete",
+  "result_record": "tune/bernoulli_half/trials/trial_000057/result.json",
+  "study": "tune/bernoulli_half/study.sqlite",
+  "manifest_sha": "9385620904fde6998fdb381e8d5fce8fc8bfbdc5874d40af3827870c0db68042"
+}

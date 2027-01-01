@@ -1,0 +1,23 @@
+% Scientific diagrams, in bp at the size of a double-column figure.
+\input{artwork/source/plate}
+\definecolor{navy}{HTML}{20567A}
+\definecolor{rust}{HTML}{A74313}
+\definecolor{quiet}{HTML}{455766}
+\definecolor{cool}{HTML}{E4EFF6}
+\definecolor{warm}{HTML}{F8E3D3}
+\newcommand{\bodytype}{\sffamily\fontsize{9}{10.5}\selectfont}
+\newcommand{\ptitle}[3]{\fromleft{#1}{#2}{\sffamily\fontsize{10}{12}\selectfont\bfseries #3}}
+\newcommand{\hint}[1]{{\sffamily\fontsize{8.2}{9.5}\selectfont\color{quiet}#1}}
+\newcommand{\hlabel}[3]{\fromleft{#1}{#2}{\hint{#3}}}
+\newcommand{\smalllabel}[3]{\place{#1}{#2}{\hint{#3}}}
+\newcommand{\themeA}{{\bfseries\color{navy}A}}
+\newcommand{\themeB}{{\bfseries\color{rust}B}}
+\newcommand{\markbox}[4]{\put(#1,#2){\makebox(0,0){\color{#3}\rule{#4bp}{14.5bp}}}}
+\newcommand{\xpoint}[3]{\put(#1,#2){\makebox(0,0){\color{#3}\circle*{4.3}}}}
+\newcommand{\blackpath}[1]{\stroke{1 J 1 j .75 w .105 .155 .19 RG .105 .155 .19 rg #1}}
+\newcommand{\bluepath}[1]{\stroke{1 J 1 j .95 w .125 .337 .478 RG .125 .337 .478 rg #1}}
+\newcommand{\mutedpath}[1]{\stroke{1 J 1 j .55 w .61 .66 .69 RG .61 .66 .69 rg #1}}
+\newcommand{\redpath}[1]{\stroke{1 J 1 j .95 w .655 .263 .075 RG .655 .263 .075 rg #1}}
+\newcommand{\arrowR}[2]{\blackpath{1 0 0 1 #1 #2 cm 0 0 m -4.1 1.65 l -4.1 -1.65 l h f}}
+\newcommand{\arrowD}[2]{\blackpath{1 0 0 1 #1 #2 cm 0 0 m -1.65 4.1 l 1.65 4.1 l h f}}
+\newcommand{\arrowU}[2]{\blackpath{1 0 0 1 #1 #2 cm 0 0 m -1.65 -4.1 l 1.65 -4.1 l h f}}

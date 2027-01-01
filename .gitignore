@@ -1,0 +1,23 @@
+# Local archives, extractions and build products
+/data/*
+!/data/SHA256SUMS
+!/data/README.md
+**/results/
+**/build/
+*.zip
+*.npz
+*.npy
+*.sqlite*
+*.so
+*.dylib
+*.dll
+*.o
+*.log
+*.aux
+*.out
+*.pyc
+__pycache__/
+.venv*/
+.env*
+.DS_Store
+.vscode/

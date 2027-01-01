@@ -1,0 +1,8 @@
+# Source snapshots and CSVs must retain the recorded bytes, including CRLF.
+experiments/** -text
+figures/artwork/source/** -text
+*.png binary
+*.sh text eol=lf
+
+# CSV files retain the line endings of the archived exports.
+*.csv whitespace=cr-at-eol

@@ -1,0 +1,34 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+% Common page and drawing primitives. Coordinates are in PostScript points.
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{tgtermes,tgheros,amsmath,amssymb,xcolor,graphicx}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{ink}{HTML}{111111}
+\definecolor{accent}{HTML}{20567A}
+\definecolor{grey}{HTML}{575757}
+\newcommand{\place}[3]{\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand{\fromleft}[3]{\put(#1,#2){\makebox(0,0)[l]{#3}}}
+\newcommand{\fromright}[3]{\put(#1,#2){\makebox(0,0)[r]{#3}}}
+\newcommand{\stroke}[1]{\put(0,0){\pdfliteral{q 0.6 w .065 G .065 g #1 Q}}}
+\newcommand{\panel}[3]{\place{#1}{#2}{\sffamily\fontsize{10}{12}\selectfont\textbf{(#3)}}}
+\newcommand{\heading}[1]{{\fontsize{10}{12}\selectfont #1}}
+\newcommand{\minor}[1]{{\fontsize{8}{9.6}\selectfont #1}}
+\newcommand{\pointtext}[1]{{\fontsize{8.6}{10.3}\selectfont #1}}
+\newcommand{\token}[3]{\place{#1}{#2}{\fontsize{11.3}{13}\selectfont #3}}
+\newcommand{\landmark}[1]{{\color{accent}\textbf{A}$_{#1}$}}
+\newcommand{\east}[3]{\put(#1,#2){\pdfliteral{q .08 G .08 g .84 w 0 0 m #3 0 l S 1 0 0 1 #3 0 cm 0 0 m -4.7 1.8 l -4.7 -1.8 l h f Q}}}
+\newcommand{\south}[3]{\put(#1,#2){\pdfliteral{q .08 G .08 g .84 w 0 0 m 0 -#3 l S 1 0 0 1 0 -#3 cm 0 0 m -1.8 4.7 l 1.8 4.7 l h f Q}}}
+\newcommand{\north}[3]{\put(#1,#2){\pdfliteral{q .08 G .08 g .84 w 0 0 m 0 #3 l S 1 0 0 1 0 #3 cm 0 0 m -1.8 -4.7 l 1.8 -4.7 l h f Q}}}
+\newenvironment{plate}[3]{%
+  \pdfpagewidth=#1bp\pdfpageheight=#2bp\pdfhorigin=0bp\pdfvorigin=0bp
+  \pdfinfo{/Title (#3) /Author () /Creator (pdfLaTeX)}
+  \setlength{\unitlength}{1bp}%
+  \setbox0\hbox\bgroup\begin{picture}(#1,#2)%
+  \color{ink}\sffamily\fontsize{8.8}{10.2}\selectfont\ignorespaces
+}{\end{picture}\egroup\shipout\box0}

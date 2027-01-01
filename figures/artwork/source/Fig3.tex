@@ -1,0 +1,52 @@
+\input{artwork/source/drawing}
+\begin{document}
+\begin{plate}{500}{145}{Figure 3. Memory retrieval and the order of decisions}
+\bodytype
+\ptitle{1}{135}{(a) \enspace Fixed sequence memory}
+\ptitle{219}{135}{(b) \enspace Two successive decisions}
+\fromleft{4}{110}{Key \hspace{8pt}$k_t=O_t$\hspace{5pt}or\hspace{5pt}$k_t=(O_t,a_t)$}
+% The blue column of Q is selected once. Bracketed strokes are schematic.
+\mutedpath{20 87 m 13 87 l 13 44 l 20 44 l S 66 87 m 73 87 l 73 44 l 66 44 l S}
+\stroke{.864 .887 .9 rg 19 48 7 35 re f 30 48 7 35 re f 52 48 7 35 re f 63 48 7 35 re f}
+\bluepath{41 48 7 35 re f}
+\stroke{1 1 1 RG 1.5 w 18 55 m 70 55 l S 18 62 m 70 62 l S 18 69 m 70 69 l S 18 76 m 70 76 l S}
+\place{4.5}{65.5}{$Q$}
+\blackpath{79 65.5 m 101 65.5 l S 134 65.5 m 168 65.5 l S}
+\arrowR{103}{65.5}\arrowR{170}{65.5}
+\smalllabel{90}{78}{select}\smalllabel{152}{78}{$U^\top$}
+\place{118}{65.5}{\color{navy}$Q_{:k_t}$}
+\place{182}{65.5}{\bfseries\color{navy}$z_t$}
+\place{31}{21}{$x_t=$}
+\stroke{.887 .933 .966 rg 51 12 33 18 re f .929 .938 .943 rg 86 12 36 18 re f 124 12 36 18 re f}
+\place{67.5}{21}{\color{navy}$z_t$}\place{104}{21}{$e_{O_t}$}\place{142}{21}{$e_{a_t}$}
+\mutedpath{183 56 m 183 40 l 67.5 40 l 67.5 35 l S}
+\stroke{.61 .66 .69 rg 67.5 31 m 65.7 35 l 69.3 35 l h f}
+% Horizontal connections are the recurrent matrix. No forecast-to-policy edge.
+\smalllabel{241}{105}{Previous state}
+\place{241}{80}{$h_{t-1}$}\place{353}{80}{$h_t$}\place{467}{80}{$h_{t+1}$}
+\blackpath{256 80 m 341 80 l S 363 80 m 450 80 l S}
+\arrowR{343}{80}\arrowR{452}{80}
+\place{295}{91}{$R$}\place{408}{91}{$R$}
+\blackpath{353 88 m 353 104 l S 467 88 m 467 104 l S}
+\arrowU{353}{106}\arrowU{467}{106}
+\place{353}{115}{\color{rust}$p_t$}\place{467}{115}{\color{rust}$p_{t+1}$}
+\smalllabel{405}{115}{Forecast}
+\blackpath{241 71 m 241 51 l S 359 73 m 377 52 l S}
+\arrowD{241}{49}
+\blackpath{379 49 m 374.3 51.3 l 377.4 54.1 l h f}
+\place{231}{61}{$\pi$}\place{377}{65}{$\pi$}
+\place{241}{40}{$a_t$}\place{381}{40}{$a_{t+1}$}
+\blackpath{251 40 m 314 40 l S 397 40 m 426 40 l S}
+\arrowR{316}{40}\arrowR{428}{40}
+\smalllabel{282}{50}{retrieve}
+\markbox{328}{40}{cool}{20}\markbox{442}{40}{cool}{25}
+\place{328}{40}{\color{navy}$x_t$}\place{442}{40}{\color{navy}$x_{t+1}$}
+\blackpath{333 49 m 346 70 l S 447 49 m 460 70 l S}
+\blackpath{348 73 m 344 70.2 l 347 68.3 l h f 462 73 m 458 70.2 l 461 68.3 l h f}
+\place{328}{62}{$W$}\place{442}{62}{$W$}
+\blackpath{328 17 m 328 30 l S 442 17 m 442 30 l S}
+\arrowU{328}{32}\arrowU{442}{32}
+\place{328}{9}{$O_t$}\place{442}{9}{$O_{t+1}$}
+\smalllabel{268}{9}{Observation}
+\end{plate}
+\end{document}

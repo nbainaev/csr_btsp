@@ -1,0 +1,53 @@
+\input{artwork/source/plate}
+\begin{document}
+\begin{plate}{498}{189}{Figure S2. Predicted effects of exchanging terminal pictures}
+\put(0,23){\begin{picture}(498,166)
+\panel{10}{154}{a}\panel{217}{154}{b}\panel{370}{154}{c}
+% The final two letters change places between separate episodes.
+\place{104}{133}{Position}
+\newcommand{\letter}[3]{\place{#1}{#2}{\fontsize{10.5}{12}\selectfont #3}}
+\newcommand{\pos}[5]{\place{#1}{115}{\minor{#2}}\letter{#1}{93}{#3}\letter{#1}{69}{#4}\letter{#1}{45}{#5}}
+\place{9}{69}{\rotatebox{90}{Episode}}
+\place{23}{93}{1}\place{23}{69}{2}\place{23}{45}{3}
+\newcommand{\query}{{\color{accent}\textbf{A}}}
+\pos{43}{1}{\query}{\query}{E}
+\pos{63}{2}{B}{B}{B}
+\pos{83}{3}{C}{C}{C}
+\pos{103}{4}{D}{D}{D}
+\pos{123}{5}{\query}{E}{E}
+\pos{143}{6}{F}{F}{F}
+\pos{163}{7}{\color{accent}\textbf{B}}{\color{accent}\textbf{C}}{D}
+\stroke{.125 .337 .478 RG .125 .337 .478 rg 1 w 172 93 m 187 93 187 69 172 69 c S
+ 172 93 m 177 94.4 l 176 91 l h f 172 69 m 177 71 l 176 67 l h f}
+% Dot products with A for B,C,D. The three symbols designate encoding rules.
+\newcommand{\profile}[4]{\put(#1,0){\begin{picture}(104,166)
+ \place{51}{153}{#2}
+ \stroke{.6 w 0 30 m 0 138 l S 0 30 m 104 30 l S 
+ -3 39 m 0 39 l S -3 69 m 0 69 l S -3 99 m 0 99 l S -3 129 m 0 129 l S
+ 14 30 m 14 27 l S 52 30 m 52 27 l S 90 30 m 90 27 l S}
+ \place{-9}{39}{2}\place{-9}{69}{3}\place{-9}{99}{4}\place{-9}{129}{5}
+ \place{14}{20}{B}\place{52}{20}{C}\place{90}{20}{D}\place{52}{6}{Probe}
+
+ \put(14,#3){\pdfliteral{q .125 .337 .478 rg -2.2 -2.2 4.4 4.4 re f Q}}
+ \put(52,#4){\pdfliteral{q .125 .337 .478 rg -2.2 -2.2 4.4 4.4 re f Q}}
+ \stroke{.125 .337 .478 rg 87.8 66.8 4.4 4.4 re f}
+
+ \stroke{.34 G .8 w 1 g 11.6 39 m 14 41.4 l 16.4 39 l 14 36.6 l h B
+ 49.6 39 m 52 41.4 l 54.4 39 l 52 36.6 l h B 87.6 39 m 90 41.4 l 92.4 39 l 90 36.6 l h B}
+\end{picture}}}
+\profile{244}{Original}{129}{99}
+\profile{388}{Exchanged}{99}{129}
+\place{217}{82}{\rotatebox{90}{\pointtext{Predicted raw overlap with A}}}
+
+\newcommand{\midmark}[2]{\put(#1,#2){\pdfliteral{q .04 g 0 2.8 m -2.7 -1.9 l 2.7 -1.9 l h f Q}}}
+\midmark{258}{76.5}\midmark{296}{69}\midmark{334}{54}
+\midmark{402}{69}\midmark{440}{76.5}\midmark{478}{54}
+\end{picture}}
+\stroke{.125 .337 .478 rg 108.8 6.8 4.4 4.4 re f}
+\fromleft{118}{9}{Counts}
+\stroke{.04 g 209 11.8 m 206.3 7.1 l 211.7 7.1 l h f}
+\fromleft{216}{9}{Partial saturation}
+\stroke{.34 G .8 w 1 g 364 6.6 m 366.4 9 l 364 11.4 l 361.6 9 l h B}
+\fromleft{371}{9}{Presence}
+\end{plate}
+\end{document}
